@@ -1,0 +1,165 @@
+:root {
+    /* Warna Baru: BIRU & PUTIH */
+    --biru-tua: #d910f3;
+    --biru: #e1be20;
+    --biru-muda: #de2fee;
+    --putih: #f9f9f9;
+    --abu: #dca12a;
+    --hijau: #10b981;
+    --merah: #ef4444;
+    --kuning: #f59e0b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--biru-tua) 0%, var(--biru) 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    background: var(--putih);
+    color: var(--biru-tua);
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: var(--biru);
+    font-weight: 500;
+}
+
+.container {
+    background: var(--putih);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.hidden {
+    display: none;
+}
+
+h2 {
+    color: var(--biru-tua);
+    text-align: center;
+    margin-top: 0;
+    border-bottom: 2px solid var(--biru-muda);
+    padding-bottom: 15px;
+}
+
+label {
+    font-weight: 600;
+    color: var(--biru-tua);
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--biru-muda);
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--biru);
+    box-shadow: 0 0 0 3px var(--biru-muda);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: var(--biru);
+    color: var(--putih);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: var(--biru-tua);
+    transform: translateY(-2px);
+}
+
+button.logout-btn {
+    background: var(--merah);
+}
+
+button.logout-btn:hover {
+    background: #dc2626;
+}
+
+/* TABEL */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.85rem;
+}
+
+th {
+    background: var(--biru-tua);
+    color: var(--putih);
+    padding: 12px 8px;
+    text-align: left;
+}
+
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--biru-muda);
+}
+
+tr:hover {
+    background: var(--biru-muda);
+}
+
+/* STATUS */
+#statusAdmin {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    table {
+        font-size: 0.75rem;
+    }
+    
+    th, td {
+        padding: 8px 4px;
+    }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Siswa SMA</title>
+    <link rel="stylesheet" href="SMA.css">
+    
+    <!-- FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <!-- KONFIGURASI FIREBASE (CONFIG KAMU) -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB0SRQgRCUsK8tk6G2R_LAYBWuNltjznBE",
+            authDomain: "absensisma-16f39.firebaseapp.com",
+            databaseURL: "https://absensisma-16f39-default-rtdb.firebaseio.com",
+            projectId: "absensisma-16f39",
+            storageBucket: "absensisma-16f39.firebasestorage.app",
+            messagingSenderId: "192426443093",
+            appId: "1:192426443093:web:4acd01633d5da980d16fdc"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        
+        // Initialize Database
+        var db = firebase.database();
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>ABSENSI SISWA SMA</h1>
+    <p>NewPrimagama</p>
+</header>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="container">
+    <h2>Masuk Sistem</h2>
+    
+    <label>Pilih Role:</label>
+    <select id="roleSelect">
+        <option value="user">Siswa</option>
+        <option value="admin">Admin</option>
+    </select>
+    
+    <label>Password:</label>
+    <input type="password" id="passwordInput" placeholder="Masukkan Password">
+    <button onclick="login()">MASUK</button>
+</div>
+
+<!-- USER PAGE -->
+<div id="userPage" class="container hidden">
+    <h2>Form Absensi</h2>
+    
+    <label>Nama Lengkap:</label>
+    <input type="text" id="inputNama" placeholder="Nama Siswa">
+    
+    <label>Kelas:</label>
+    <select id="inputKelas">
+        <option value="">Pilih Kelas</option>
+        <option value="10">Kelas 10</option>
+        <option value="11">Kelas 11</option>
+        <option value="12">Kelas 12</option>
+    </select>
+
+    <label>Keterangan:</label>
+    <select id="inputKeterangan">
+        <option value="Hadir">Hadir</option>
+        <option value="Sakit">Sakit</option>
+        <option value="Izin">Izin</option>
+    </select>
+
+    <button onclick="submitAbsensi()">KIRIM ABSENSI</button>
+    <button class="logout-btn" onclick="logout()">LOGOUT</button>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="adminPage" class="container hidden">
+    <h2>Data Kehadiran</h2>
+    <p id="statusAdmin" style="color: green; font-size: 0.8rem;">● Terhubung</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Ket</th>
+                <th>Waktu</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <button onclick="downloadExcel()">DOWNLOAD EXCEL</button>
+    <button class="logout-btn" onclick="logout()">LOGOUT</button>
+</div>
+
+<script src="SMA.js"></script>
+
+</body>
+</html>
